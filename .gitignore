@@ -1,0 +1,12 @@
+/out/
+/bin/
+/obj/
+/.vs/
+*.user
+*.suo
+*.exe
+*.pdb
+*.zip
+*.log
+settings.json
+__pycache__/

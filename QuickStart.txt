@@ -1,0 +1,33 @@
+Sonar EQ  0.1.1   |   Windows 11   |   Unofficial SteelSeries Sonar companion
+
+Updating from 0.1.0
+Exit the old app from its tray menu, replace SonarEQ.exe in the same folder and run it.
+Existing settings load automatically. Keep any manual Startup shortcut you already made.
+
+First run
+1. Configure automatic device switching in GG's Sonar Classic mode.
+   Exit other tools that automatically change the same presets.
+2. Extract the portable ZIP to a permanent folder and run SonarEQ.exe.
+   The app only previews the current settings until you save.
+3. Select two output devices or enter distinct keywords such as Nova 5 and Realtek.
+4. Choose existing Game and Chat presets for each device. Leave a preset blank to skip it.
+5. Click Save and apply. Turn your headset off and on to check both channels.
+   Media, AUX and microphone settings stay unchanged.
+
+Troubleshooting
+Verified means GG returned the requested preset ID. The app does not capture audio.
+Read presets shows GG's current choice without changing it. Sync now reapplies saved rules.
+If Sync now works but a switch is missed, save with compatibility mode enabled to add a
+routing check every 30 seconds. Neither mode reads headset battery status.
+If GG is disconnected, start GG and try Sync now.
+
+Startup and removal
+To opt in, check Start Sonar EQ when I sign in to Windows and save. Any existing manual
+shortcut is yours to manage in the shell:startup folder.
+After saving, close to tray. Left-click to show settings, right-click to pause or exit.
+To remove the app, disable its sign-in option, save, exit, and delete the portable folder.
+If desired, remove any manual shortcut and %LOCALAPPDATA%\SonarEQ\settings.json.
+This does not delete your Sonar presets.
+
+Unsigned build. No administrator rights required. Only local GG connections are used.
+An update to GG's undocumented API may affect compatibility. See LICENSE for terms.
