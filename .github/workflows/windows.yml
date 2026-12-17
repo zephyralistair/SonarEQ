@@ -1,0 +1,31 @@
+name: Windows build
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    runs-on: windows-2022
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Compile against Windows .NET Framework and run regression tests
+        shell: powershell
+        run: .\build.ps1
+      - name: Package portable executable
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: SonarEQ-0.1.1-portable
+          path: |
+            out/portable/SonarEQ.exe
+            out/portable/SHA256SUMS.txt
+            out/portable/LICENSE
+            out/portable/QuickStart.txt
+            out/portable/使用说明.txt
+          if-no-files-found: error
